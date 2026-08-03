@@ -182,14 +182,14 @@
             const city = document.getElementById('custCity').value;
             const hood = document.getElementById('custHood').value || 'N/A';
 
-            let msg = `Hola. Deseo solicitar una cotización mayorista.\n\nMis datos:\n👤 Nombre: ${name}\n📞 Celular: ${phone}\n📍 Dirección: ${addr}\n🏙 Ciudad: ${city}\n🏠 Barrio: ${hood}\n\n────────────────────────\nREFERENCIAS SOLICITADAS\n`;
+            let msg = `Hola. Deseo solicitar una cotización mayorista.\n\nMis datos:\n👤 Nombre: ${name}\n📞 Celular: ${phone}\n📍 Dirección: ${addr}\n🏙 Ciudad: ${city}\n🏠 Barrio: ${hood}\n\n────────────\nREFERENCIAS SOLICITADAS\n`;
 
             const cards = document.querySelectorAll('#productsList > div');
             cards.forEach((card, idx) => {
                 const ref = card.querySelector('.ref-input').value;
                 const qty = card.querySelector('.qty-input').value || 'No especificada';
                 const obs = card.querySelector('.obs-input').value || 'Ninguna';
-                msg += `\n${idx + 1}. \n🔖 Referencia: ${ref}\n📦 Cantidad: ${qty}\n📝 Observaciones: ${obs}\n────────────────────────\n`;
+                msg += `\n${idx + 1}. \n🔖 Referencia: ${ref}\n📦 Cantidad: ${qty}\n📝 Observaciones: ${obs}\n────────────\n`;
             });
 
             msg += `\nQuedo atento(a) a su contacto para confirmación de disponibilidad, valor total y valor del domicilio. Muchas gracias.`;
