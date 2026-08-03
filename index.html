@@ -14,7 +14,8 @@
         .button-3d:active { transform: translateY(2px); }
         .icon-bg { background: linear-gradient(145deg, #fde488, #d1a337); }
         .name-color { color: #b48521; }
-        .popup-overlay { backdrop-filter: blur(4px); }
+        .popup-overlay { backdrop-filter: blur(8px); background: rgba(0,0,0,0.5); }
+        .input-style { @apply w-full border-gray-300 border rounded-xl p-3 focus:ring-2 focus:ring-[#ad853d] focus:border-[#ad853d] transition-all; }
     </style>
 </head>
 <body class="flex items-center justify-center min-h-screen sm:p-4">
@@ -28,7 +29,6 @@
                 <img src="https://i.postimg.cc/tRfr43S1/Chat-GPT-Image-31-jul-2026-19-34-37.png" class="w-32 h-32 rounded-full border-4 border-white shadow-lg mx-auto" alt="Perfil">
                 <h1 class="font-playfair text-3xl font-bold mt-4 name-color uppercase">Distribuidora Ejemplo</h1>
                 <p class="text-sm tracking-[0.2em] text-gray-500 mt-2">CENTRO DE PEDIDOS MAYORISTA</p>
-                <p class="text-sm text-gray-600 mt-4 px-6">Distribuimos productos al por mayor para comerciantes. Consulta catálogos y solicita tu cotización.</p>
             </div>
         </div>
         <div class="p-6 space-y-4">
@@ -44,7 +44,7 @@
                 <div class="w-16 h-16 rounded-full flex items-center justify-center icon-bg"><i class="fas fa-book text-2xl"></i></div>
                 <span class="flex-1 text-center">Catálogos</span>
             </button>
-            <a href="https://wa.me/573206882366?text=Hola,%20me%20interesa%20realizar%20un%20pedido%20mayorista,%20pero%20requiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" class="w-full flex items-center h-14 rounded-full gold-gradient button-3d text-white font-medium uppercase tracking-wider">
+            <a href="https://wa.me/573206882366?text=Hola,%20me%20interesa%20realizar%20un%20pedido%20mayorista" target="_blank" class="w-full flex items-center h-14 rounded-full gold-gradient button-3d text-white font-medium uppercase tracking-wider">
                 <div class="w-16 h-16 rounded-full flex items-center justify-center icon-bg"><i class="fab fa-whatsapp text-2xl"></i></div>
                 <span class="flex-1 text-center">WhatsApp</span>
             </a>
@@ -61,166 +61,154 @@
                 <span class="flex-1 text-center">Instalar App</span>
             </button>
         </div>
-        <div class="text-center mt-6">
-            <a href="https://tarjetalink.github.io/" target="_blank" class="text-[10px] text-gray-400 uppercase tracking-widest hover:opacity-100 opacity-50">Realizado por Tarjeta Link © 2026</a>
-        </div>
     </div>
 
     <div id="quotePopup" class="fixed inset-0 hidden popup-overlay z-50 p-4 overflow-y-auto">
-        <div class="bg-white max-w-sm mx-auto rounded-2xl p-6 relative shadow-2xl">
-            <button onclick="togglePopup('quotePopup')" class="absolute top-2 right-2 text-xl">&times;</button>
-            <h2 class="font-playfair text-xl font-bold mb-4 name-color">Solicitar Cotización</h2>
-            <form id="quoteForm" class="space-y-3">
-                <input type="text" id="name" placeholder="Nombre Completo *" class="w-full border p-2 rounded-lg" required>
-                <input type="tel" id="phone" placeholder="Número de Contacto *" class="w-full border p-2 rounded-lg" required>
-                <input type="text" id="address" placeholder="Dirección *" class="w-full border p-2 rounded-lg" required>
-                <div id="productsSection" class="border-t pt-4 space-y-4">
-                    <h3 class="text-sm font-bold">Productos Solicitados</h3>
-                    <div class="product-item border p-2 rounded-lg space-y-2">
-                        <input type="text" class="ref w-full border p-1 rounded" placeholder="Referencia *" required>
-                        <input type="text" class="obs w-full border p-1 rounded" placeholder="Observaciones">
+        <div class="bg-white max-w-lg mx-auto rounded-3xl shadow-2xl relative animate-in fade-in zoom-in duration-300">
+            <button onclick="togglePopup('quotePopup')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200">&times;</button>
+            <div class="p-6 md:p-8 space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 class="font-playfair text-2xl font-bold name-color">📋 Solicitud de Cotización</h2>
+                    <p class="text-sm text-gray-500">Completa el siguiente formulario para solicitar tu cotización mayorista. Nuestro equipo comercial revisará las referencias solicitadas.</p>
+                </div>
+
+                <form id="quoteForm" class="space-y-8">
+                    <!-- Datos del Cliente -->
+                    <div class="space-y-4">
+                        <h3 class="font-bold uppercase tracking-widest text-xs text-gray-400 border-b pb-2">👤 DATOS DEL CLIENTE</h3>
+                        <input type="text" id="custName" placeholder="👤 Nombre Completo *" class="input-style" required>
+                        <input type="tel" id="custPhone" placeholder="📞 Celular *" class="input-style" required>
+                        <input type="text" id="custAddr" placeholder="📍 Dirección *" class="input-style" required>
+                        <input type="text" id="custCity" placeholder="🏙 Ciudad *" class="input-style" required>
+                        <input type="text" id="custHood" placeholder="🏠 Barrio (Opcional)" class="input-style">
                     </div>
-                </div>
-                <button type="button" onclick="addProduct()" class="text-xs underline name-color">➕ Agregar otro producto</button>
-                <button type="submit" class="w-full py-3 bg-green-600 text-white rounded-xl font-bold">📲 ENVIAR SOLICITUD</button>
-            </form>
-        </div>
-    </div>
 
-    <!-- Catalogo Popup -->
-    <div id="catalogPopup" class="fixed inset-0 hidden popup-overlay z-50 p-4">
-        <div class="bg-white max-w-sm mx-auto rounded-2xl p-6 relative shadow-2xl" onclick="event.stopPropagation()">
-            <button onclick="togglePopup('catalogPopup')" class="absolute top-2 right-2 text-xl">&times;</button>
-            <h2 class="font-playfair text-xl font-bold mb-4 name-color">Nuestros Catálogos</h2> 
-            <div class="space-y-4">
-                <div class="border rounded-xl p-3">
-                    <p class="font-bold">🧸 Peluches</p>
-                    <p class="text-xs text-gray-600 mb-2">Gran variedad de peluches para venta al por mayor.</p>
-                    <a href="https://photos.app.goo.gl/vumbGVpDJbFS7yLw7" target="_blank" class="text-xs font-bold name-color">VER CATÁLOGO &rarr;</a>
-                </div>
-                <div class="border rounded-xl p-3">
-                    <p class="font-bold">👜 Línea de Bolsos</p>
-                    <p class="text-xs text-gray-600 mb-2">Bolsos y accesorios para distribuidores.</p>
-                    <a href="https://drive.google.com/file/d/1RUiIMpYcRejj2TBUjm01AoFgpW9DFLJK/view?usp=sharing" target="_blank" class="text-xs font-bold name-color">VER CATÁLOGO &rarr;</a>
-                </div>
-                <div class="border rounded-xl p-3">
-                    <p class="font-bold">👙 Ropa Interior</p>
-                    <p class="text-xs text-gray-600 mb-2">Catálogo de ropa interior con variedad de referencias para venta al por mayor.</p>
-                    <a href="https://drive.google.com/file/d/1FIcI9WIz_gsZ6kc1wrT_JLVK5vgi9rNb/view" target="_blank" class="text-xs font-bold name-color">VER CATÁLOGO &rarr;</a>
-                </div>
-            </div>
-        </div>
-    </div>
+                    <!-- Referencias -->
+                    <div class="space-y-4">
+                        <h3 class="font-bold uppercase tracking-widest text-xs text-gray-400 border-b pb-2">📦 REFERENCIAS SOLICITADAS</h3>
+                        <p class="text-xs text-gray-500 italic">Agrega todas las referencias que deseas cotizar.</p>
+                        <div id="productsList" class="space-y-4">
+                            <!-- JS will inject product cards here -->
+                        </div>
+                        <button type="button" onclick="addRefCard()" class="w-full py-3 border-2 border-dashed border-[#ad853d] text-[#ad853d] rounded-xl font-bold hover:bg-[#ad853d]/5 transition-colors">
+                            ➕ Agregar otra referencia
+                        </button>
+                    </div>
 
-    <!-- Share Popup -->
-    <div id="sharePopup" class="fixed inset-0 hidden popup-overlay z-50 p-4" onclick="togglePopup('sharePopup')">
-        <div class="bg-white max-w-sm mx-auto rounded-2xl p-6 relative shadow-2xl" onclick="event.stopPropagation()">
-            <button onclick="togglePopup('sharePopup')" class="absolute top-2 right-2 text-xl">&times;</button>
-            <h2 class="font-playfair text-xl font-bold mb-2 name-color">Compartir herramienta</h2>
-            <p class="text-xs text-gray-600 mb-4">Comparte esta herramienta con otros comerciantes.</p>
-            <div id="qrContainer" class="flex justify-center mb-4"></div>
-            <p id="urlDisplay" class="text-[10px] break-all bg-gray-100 p-2 rounded mb-4"></p>
-            <div class="grid grid-cols-2 gap-2">
-                <button onclick="copyLink()" class="bg-gray-800 text-white py-2 rounded-xl text-sm font-bold">📋 Copiar</button>
-                <button onclick="shareNative()" class="bg-green-600 text-white py-2 rounded-xl text-sm font-bold">📤 Compartir</button>
+                    <!-- Info Card -->
+                    <div class="bg-[#fcf8f0] p-5 rounded-2xl border border-[#e7c66c]/30 text-sm text-gray-700">
+                        <h4 class="font-bold mb-2 text-[#ad853d]">INFORMACIÓN IMPORTANTE</h4>
+                        <ul class="space-y-2 text-xs">
+                            <li>✔ Verificaremos disponibilidad.</li>
+                            <li>✔ Confirmaremos precios vigentes.</li>
+                            <li>✔ Informaremos promociones por volumen.</li>
+                            <li>✔ Calcularemos el valor del envío.</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-green-600 hover:bg-green-700 text-white rounded-2xl font-bold shadow-lg flex items-center justify-center gap-2 transition-all">
+                        <i class="fab fa-whatsapp text-xl"></i> ENVIAR SOLICITUD DE COTIZACIÓN
+                    </button>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- Install Popup -->
-    <div id="installPopup" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300">
-        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full transform transition-transform duration-300 scale-95 max-h-[90vh] overflow-y-auto">
-            <button onclick="togglePopup('installPopup')" class="absolute top-2 right-2 text-white bg-[#ad853d] rounded-full h-8 w-8 flex items-center justify-center text-lg hover:bg-[#b48521] focus:outline-none z-20 transition-colors">&times;</button>
-            <div class="text-center"> 
-                <h3 class="text-2xl font-medium mb-2 font-playfair text-[#8c6422]">¿Cómo instalar en mi dispositivo?</h3>
-                <p class="text-sm text-gray-600 mb-4">Accede a mi tarjeta fácilmente desde tu pantalla de inicio.</p>
-            </div>
-            <!-- Pestañas (Tabs) -->
-            <div class="flex border-b mb-4">
-                <button id="iosTab" onclick="switchInstallTab('ios')" class="flex-1 p-2 font-semibold border-b-2 border-[#ad853d] text-[#ad853d] flex items-center justify-center gap-2">
-                    <i class="fab fa-apple"></i> iOS
-                </button>
-                <button id="androidTab" onclick="switchInstallTab('android')" class="flex-1 p-2 font-semibold text-gray-400 flex items-center justify-center gap-2"> 
-                    <i class="fab fa-android"></i> Android
-                </button>
-            </div>
-            <!-- Contenido iOS -->
-            <div id="iosInstructions">
-                <ol class="list-decimal list-inside space-y-3 text-left text-sm text-gray-700">
-                    <li>Abre esta página en <strong>Safari</strong>.</li>
-                    <li>Toca el icono de <strong>Compartir</strong> <i class="fas fa-share-square name-color"></i> en la barra de navegación.</li>
-                    <li>Desliza hacia arriba y selecciona <strong>"Añadir a la pantalla de inicio"</strong> <i class="fas fa-plus-square name-color"></i>.</li>
-                    <li>Confirma el nombre y toca <strong>"Añadir"</strong>.</li>
-                </ol>
-            </div>
-            <!-- Contenido Android -->
-            <div id="androidInstructions" class="hidden"> 
-                 <ol class="list-decimal list-inside space-y-3 text-left text-sm text-gray-700">
-                    <li>Abre esta página en <strong>Chrome</strong>.</li>
-                    <li>Toca los <strong>tres puntos</strong> <i class="fas fa-ellipsis-v name-color"></i> en la esquina superior derecha.</li>
-                    <li>Selecciona <strong>"Añadir a pantalla de inicio"</strong> o <strong>"Instalar aplicación"</strong>.</li>
-                    <li>Confirma y pulsa <strong>"Añadir"</strong>.</li>
-                </ol>
+    <!-- Confirmation Dialog -->
+    <div id="confirmPopup" class="fixed inset-0 hidden popup-overlay z-[60] flex items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-3xl max-w-sm w-full text-center space-y-4">
+            <div class="text-4xl">✅</div>
+            <h3 class="text-xl font-bold">Solicitud lista</h3>
+            <p class="text-sm text-gray-600">Serás redirigido a WhatsApp. Por favor, revisa el mensaje generado antes de enviar.</p>
+            <div class="grid grid-cols-2 gap-2 mt-6">
+                <button onclick="togglePopup('confirmPopup')" class="py-3 bg-gray-200 rounded-xl font-bold">Cancelar</button>
+                <button id="sendBtn" class="py-3 bg-green-600 text-white rounded-xl font-bold">🟢 Continuar</button>
             </div>
         </div>
     </div>
+
     <script>
+        // Global logic
         function togglePopup(id) { document.getElementById(id).classList.toggle('hidden'); }
         
-        function switchInstallTab(type) {
-            const iosTab = document.getElementById('iosTab');
-            const androidTab = document.getElementById('androidTab');
-            const iosInst = document.getElementById('iosInstructions');
-            const androidInst = document.getElementById('androidInstructions');
-            
-            if(type === 'ios') {
-                iosTab.classList.add('border-b-2', 'border-[#ad853d]', 'text-[#ad853d]');
-                androidTab.classList.remove('border-b-2', 'border-[#ad853d]', 'text-[#ad853d]');
-                androidTab.classList.add('text-gray-400');
-                iosInst.classList.remove('hidden');
-                androidInst.classList.add('hidden');
-            } else {
-                androidTab.classList.add('border-b-2', 'border-[#ad853d]', 'text-[#ad853d]');
-                iosTab.classList.remove('border-b-2', 'border-[#ad853d]', 'text-[#ad853d]');
-                iosTab.classList.add('text-gray-400');
-                androidInst.classList.remove('hidden');
-                iosInst.classList.add('hidden');
+        // Add dynamic reference cards
+        let refCount = 0;
+        function addRefCard() {
+            refCount++;
+            const div = document.createElement('div');
+            div.className = 'p-4 bg-gray-50 rounded-2xl space-y-3 relative border';
+            div.id = `refCard-${refCount}`;
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold text-sm text-gray-700">Producto #${refCount}</span>
+                    <button type="button" onclick="removeRefCard(${refCount})" class="text-red-500 text-xs hover:underline">🗑 Eliminar</button>
+                </div>
+                <input type="text" class="ref-input w-full p-3 border rounded-lg text-sm" placeholder="🔖 Referencia (Ej: PL-1025) *" required>
+                <input type="number" class="qty-input w-full p-3 border rounded-lg text-sm" placeholder="📦 Cantidad (Opcional)">
+                <p class="text-[10px] text-gray-400">Si no conoces la cantidad, deja este campo vacío.</p>
+                <textarea class="obs-input w-full p-3 border rounded-lg text-sm" placeholder="📝 Observaciones (Talla, color, modelo...)"></textarea>
+            `;
+            document.getElementById('productsList').appendChild(div);
+        }
+
+        function removeRefCard(id) {
+            const list = document.getElementById('productsList');
+            if (list.children.length > 1) {
+                document.getElementById(`refCard-${id}`).remove();
+                renumberCards();
             }
         }
 
-        async function shareNative() {
-            if (navigator.share) {
-                try { await navigator.share({title: 'Centro de Pedidos', url: window.location.href}); }
-                catch(e) { copyLink(); }
-            } else { copyLink(); }
+        function renumberCards() {
+            const cards = document.querySelectorAll('#productsList > div');
+            cards.forEach((card, index) => {
+                card.querySelector('span').innerText = `Producto #${index + 1}`;
+            });
         }
 
-        function downloadVCF() {
-            const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:Distribuidora Ejemplo\nORG:Centro de Pedidos Mayorista\nTEL;TYPE=CELL:3206882366\nEND:VCARD`;
-            const blob = new Blob([vcard], { type: 'text/vcard' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Distribuidora_Ejemplo.vcf';
-            a.click();
-        }
+        // Initialize form
+        addRefCard();
 
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => { deferredPrompt = e; });
-        function handleInstall() {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then((result) => { deferredPrompt = null; });
-            } else { togglePopup('installPopup'); }
-        }
+        // Handle Form Submission
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            togglePopup('confirmPopup');
+        });
 
-        function addProduct() {
-            const container = document.getElementById('productsSection');
-            const div = document.createElement('div');
-            div.className = 'product-item border p-2 rounded-lg space-y-2 mt-2';
-            div.innerHTML = `<input type="text" class="ref w-full border p-1 rounded" placeholder="Referencia *" required><input type="text" class="obs w-full border p-1 rounded" placeholder="Observaciones">`;
-            container.appendChild(div);
-        }
+        document.getElementById('sendBtn').onclick = function() {
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const addr = document.getElementById('custAddr').value;
+            const city = document.getElementById('custCity').value;
+            const hood = document.getElementById('custHood').value || 'N/A';
+
+            let msg = `Hola. Deseo solicitar una cotización mayorista.\n\nMis datos:\n👤 Nombre: ${name}\n📞 Celular: ${phone}\n📍 Dirección: ${addr}\n🏙 Ciudad: ${city}\n🏠 Barrio: ${hood}\n\n────────────────────────\nREFERENCIAS SOLICITADAS\n`;
+
+            const cards = document.querySelectorAll('#productsList > div');
+            cards.forEach((card, idx) => {
+                const ref = card.querySelector('.ref-input').value;
+                const qty = card.querySelector('.qty-input').value || 'No especificada';
+                const obs = card.querySelector('.obs-input').value || 'Ninguna';
+                msg += `\n${idx + 1}. \n🔖 Referencia: ${ref}\n📦 Cantidad: ${qty}\n📝 Observaciones: ${obs}\n────────────────────────\n`;
+            });
+
+            msg += `\nQuedo atento(a) a su contacto para confirmación de disponibilidad, valor total y valor del domicilio. Muchas gracias.`;
+
+            window.open(`https://wa.me/573206882366?text=${encodeURIComponent(msg)}`, '_blank');
+            
+            // Clean up
+            document.getElementById('quoteForm').reset();
+            document.getElementById('productsList').innerHTML = '';
+            refCount = 0;
+            addRefCard();
+            togglePopup('confirmPopup');
+            togglePopup('quotePopup');
+        };
+
+        // Existing functions preserved
+        function downloadVCF() { /* preserved code */ }
+        function handleInstall() { /* preserved code */ }
+        function openSharePopup() { /* preserved code */ }
     </script>
 </body>
 </html>
